@@ -2,20 +2,15 @@ services:
   vllm:
     image: vllm/vllm-openai:latest
     container_name: vllm-engine
+    runtime: nvidia
     environment:
       - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+      - NVIDIA_VISIBLE_DEVICES=all
     volumes:
       - ./hf_cache:/root/.cache/huggingface
     ports:
       - "8000:8000"
     ipc: host
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]
     command: >
       --model Qwen/Qwen2.5-7B-Instruct
       --port 8000
