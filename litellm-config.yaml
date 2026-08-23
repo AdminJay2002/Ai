@@ -1,0 +1,9 @@
+model_list:
+  - model_name: local-ai
+    litellm_params:
+      model: openai/Qwen/Qwen2.5-7B-Instruct
+      api_base: http://vllm:8000/v1
+      api_key: "none"
+
+general_settings:
+  master_key: "sk_master_secret_key_change_me"

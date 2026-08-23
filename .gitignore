@@ -1,0 +1,14 @@
+# Secrets and API Keys
+.env
+*.env
+
+# Hugging Face local cache & weights
+hf_cache/
+models/
+*.bin
+*.safetensors
+*.pt
+
+# Docker logs and system files
+*.log
+.DS_Store

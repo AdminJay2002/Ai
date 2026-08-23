@@ -1,0 +1,36 @@
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: vllm-engine
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN}
+    volumes:
+      - ./hf_cache:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    ipc: host
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: >
+      --model Qwen/Qwen2.5-7B-Instruct
+      --port 8000
+      --max-model-len 8192
+      --gpu-memory-utilization 0.90
+
+  litellm-gateway:
+    image: ghcr.io/berriai/litellm:main-v1.0.0
+    container_name: litellm-gateway
+    ports:
+      - "4000:4000"
+    environment:
+      - LITELLM_MASTER_KEY=${GATEWAY_MASTER_KEY}
+    command: ["--config", "/app/config.yaml", "--port", "4000"]
+    volumes:
+      - ./litellm-config.yaml:/app/config.yaml
+    depends_on:
+      - vllm
